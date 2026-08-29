@@ -3,14 +3,14 @@ import { AppRootState } from "../../../lib/types/screen";
 
 const selectHomePage = (state: AppRootState) => state.homePage;
 
-export const retrievePopularDishes = createSelector(
+export const retrievePopularCoffee = createSelector(
     selectHomePage,
-    (HomePage) => HomePage.popularDishes
+    (HomePage) => HomePage.popularCoffee
 );
 
-export const retrieveNewDishes = createSelector(
+export const retrieveNewCoffee = createSelector(
     selectHomePage,
-    (HomePage) => HomePage.newDishes
+    (HomePage) => HomePage.newCoffee
 );
 
 export const retrieveTopUsers = createSelector(

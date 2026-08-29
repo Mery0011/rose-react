@@ -11,28 +11,28 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveNewDishes } from "./selector";
+import { retrievePopularCoffee } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 
 //**REDUX SLICE & SELECTOR */
 
-const popularDishesRetriever = createSelector(
-    retrieveNewDishes, (popularDishes) => ({ popularDishes })
+const popularCoffeeRetriever = createSelector(
+    retrievePopularCoffee, (popularCoffee) => ({ popularCoffee })
 );
 
 
-export default function PopularDishes() {
-    const { popularDishes } = useSelector(popularDishesRetriever);
+export default function PopularCoffee() {
+    const { popularCoffee } = useSelector(popularCoffeeRetriever);
 
     return (
-        <div className="popular-dishes-frame">
+        <div className="popular-coffee-frame">
             <Container>
                 <Stack className="popular-section">
                     <Box className="category-title">Popular Dishes</Box>
                     <Stack className="cards-frame">
-                        {popularDishes.length !== 0 ? (
-                            popularDishes.map((product: Product) => {
+                        {popularCoffee.length !== 0 ? (
+                            popularCoffee.map((product: Product) => {
                                 const imagePath = `${serverApi}/${product.productImages[0]}`;
                                 return (
                                     <CssVarsProvider key={product._id}>

@@ -10,20 +10,19 @@ import Divider from "../../components/divider";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveNewDishes } from "./selector";
+import { retrieveNewCoffee } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
-import { ProductCollection } from "../../../lib/enums/product.enum";
 
 //**REDUX SLICE & SELECTOR */
 
-const newDishesRetriever = createSelector(
-    retrieveNewDishes, (newDishes) => ({ newDishes })
+const newCoffeeRetriever = createSelector(
+    retrieveNewCoffee, (newCoffee) => ({ newCoffee })
 );
 
-export default function NewDishes() {
-    const { newDishes } = useSelector(newDishesRetriever);
-    console.log("newDishes:", newDishes);
+export default function NewCoffee() {
+    const { newCoffee } = useSelector(newCoffeeRetriever);
+    console.log("newCoffee:", newCoffee);
 
     return (
         <div className={"new-products-frame"}>
@@ -32,13 +31,10 @@ export default function NewDishes() {
                     <Box className={"category-title"}>Fresh Menu</Box>
                     <Stack className={"cards-frame"}>
                         <CssVarsProvider>
-                            {newDishes.length !== 0 ? (
-                                newDishes.map((product: Product) => {
+                            {newCoffee.length !== 0 ? (
+                                newCoffee.map((product: Product) => {
                                     const imagePath = `${serverApi}/${product.productImages[0]}`;
-                                    const sizeVolume =
-                                        product.productCollection === ProductCollection.DRINK
-                                            ? product.productVolume + "l"
-                                            : product.productSize + " size";
+                                    const sizeVolume = product.productSize + " size";
                                     return (
                                         <Card key={product._id} variant="outlined" className={"card"}>
                                             <CardOverflow>

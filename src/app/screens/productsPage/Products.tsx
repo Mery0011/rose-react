@@ -40,7 +40,7 @@ export default function Products(props: ProductsProps) {
         page: 1,
         limit: 8,
         order: "createdAt",
-        productCollection: ProductCollection.DISH,
+        productCollection: ProductCollection.COFFEE,
         search: "",
     });
     const [searchText, setSearchText] = useState<string>("");
@@ -95,7 +95,7 @@ export default function Products(props: ProductsProps) {
                 <Stack flexDirection={"column"} alignItems={"center"}>
                     <Stack className={"avatar-big-box"}>
                         <Stack className={"top-text"}>
-                            <p>Bumarak Coffee Shop</p>
+                            <p>Rose Coffee Shop</p>
                             <Stack className={"single-search-big-box"}>
                                 <input
                                     type={"search"}
@@ -170,24 +170,24 @@ export default function Products(props: ProductsProps) {
                                 >Dessert
                                 </Button>
                                 <Button variant={"contained"} color={
-                                    productSearch.productCollection === ProductCollection.DRINK
+                                    productSearch.productCollection === ProductCollection.SHAKE_JUICE
                                         ? "primary"
                                         : "secondary"}
-                                    onClick={() => searchCollectionHandler(ProductCollection.DRINK)}>
+                                    onClick={() => searchCollectionHandler(ProductCollection.SHAKE_JUICE)}>
                                     Drink
                                 </Button>
                                 <Button variant={"contained"} color={
-                                    productSearch.productCollection === ProductCollection.SALAD
+                                    productSearch.productCollection === ProductCollection.TEA
                                         ? "primary"
                                         : "secondary"}
-                                    onClick={() => searchCollectionHandler(ProductCollection.SALAD)}>
+                                    onClick={() => searchCollectionHandler(ProductCollection.TEA)}>
                                     Salad
                                 </Button>
                                 <Button variant={"contained"} color={
-                                    productSearch.productCollection === ProductCollection.DISH
+                                    productSearch.productCollection === ProductCollection.COFFEE
                                         ? "primary"
                                         : "secondary"}
-                                    onClick={() => searchCollectionHandler(ProductCollection.DISH)}>
+                                    onClick={() => searchCollectionHandler(ProductCollection.COFFEE)}>
                                     Dish
                                 </Button>
                             </div>
@@ -197,10 +197,7 @@ export default function Products(props: ProductsProps) {
                             {products.length !== 0 ? (
                                 products.map((product: Product) => {
                                     const imagePath = `${serverApi}/${product.productImages[0]}`;
-                                    const sizeVolume =
-                                        product.productCollection === ProductCollection.DRINK
-                                            ? product.productVolume + "litre"
-                                            : product.productSize + "size";
+                                    const sizeVolume = product.productSize + " size";
                                     return (
                                         <Stack key={product._id} className={"product-card"}
                                             onClick={() => chooseDishHandler(product._id)}>
