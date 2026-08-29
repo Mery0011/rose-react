@@ -23,9 +23,7 @@ export default function Footer() {
                             <img width={"100px"} src={"/icons/rose-logo.svg"} />
                         </Box>
                         <Box className={"foot-desc-txt"}>
-                            Focusing on the gourmet Turkish breakfast as well as the youth
-                            society, CZN Burak Gurme aims to bring Turkish cuisine back. CZN
-                            Burak Gurme creates an illusion with its cuisine.
+                            Rose wish you live, enjoy, feel the each second of your life!
                         </Box>
                         <Box className="sns-context">
                             <img src={"/icons/facebook.svg"} />
@@ -37,7 +35,7 @@ export default function Footer() {
                     <Stack sx={{ ml: "288px" }} flexDirection={"row"}>
                         <Stack>
                             <Box>
-                                <Box className={"foot-category-title"}>Bo'limlar</Box>
+                                <Box className={"foot-category-title"}>Sections</Box>
                                 <Box className={"foot-category-link"}>
                                     <Link to="/">Home</Link>
                                     <Link to="/products">Products</Link>
@@ -57,19 +55,19 @@ export default function Footer() {
                                 >
                                     <Box flexDirection={"row"} className={"find-us"}>
                                         <span>L.</span>
-                                        <div>Downtown, Dubai</div>
+                                        <div>Busan, South Korea</div>
                                     </Box>
                                     <Box className={"find-us"}>
                                         <span>P.</span>
-                                        <div>+971 4 554 7777</div>
+                                        <div>+8210 2612 0000</div>
                                     </Box>
                                     <Box className={"find-us"}>
                                         <span>E.</span>
-                                        <div>devexuz@gmail.com</div>
+                                        <div>rose.uz@gmail.com</div>
                                     </Box>
                                     <Box className={"find-us"}>
                                         <span>H.</span>
-                                        <div>Visit 24 hours</div>
+                                        <div>10:00 am - 10:00 pm</div>
                                     </Box>
                                 </Box>
                             </Box>
@@ -81,7 +79,7 @@ export default function Footer() {
                     sx={{ mt: "80px" }}
                 ></Stack>
                 <Stack className={"copyright-txt"}>
-                    © Copyright Devex Global, All rights reserved.
+                    © Copyright Rose Global, All rights reserved.
                 </Stack>
             </Container>
         </Footers>

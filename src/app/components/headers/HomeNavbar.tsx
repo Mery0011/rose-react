@@ -146,11 +146,9 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 <Stack className={"header-frame"}>
                     <Stack className={"detail"}>
                         <Box className={"head-main-txt"}>
-                            World's Most Delicious Cousine
+                            Rose is a place which your soul will find a peace!
                         </Box>
-                        <Box className={"wel-txt"}>
-                            The Choice, not just a choice </Box>
-                        <Box className={"service-txt"}> 24 hours service</Box>
+
                         <Box className={"signup"}>
                             {!authMember ? (<Button variant={"contained"} className={"signup-button"}
                                 onClick={() => setSignupOpen(true)}
