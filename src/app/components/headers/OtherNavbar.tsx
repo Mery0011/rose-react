@@ -42,7 +42,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                     <Box>
                         <NavLink to="/">
                             <img className="brand-logo"
-                                src="/icons/burak.svg"
+                                src="/icons/rose-logo.svg"
                             />
                         </NavLink>
                     </Box>

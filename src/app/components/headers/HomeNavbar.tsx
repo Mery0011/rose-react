@@ -45,7 +45,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                     <Box>
                         <NavLink to="/">
                             <img className="brand-logo"
-                                src="/icons/burak.svg"
+                                src="/icons/rose-logo.svg"
                             />
                         </NavLink>
                     </Box>
