@@ -57,14 +57,14 @@
     background: #f8f8ff;
 }
 
-.homepage .popular-coffee-frame.popular-section {
+.homepage .popular-coffee-frame .popular-section {
     margin-top: 45px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.homepage .popular-coffee-frame.popular-section .category-title {
+.homepage .popular-coffee-frame .popular-section .category-title {
     text-align: center;
     font-family: "Roboto Serif";
     font-size: 36px;
@@ -83,13 +83,13 @@
     justify-content: space-between;
 }
 
-.homepage .popular-coffee-frame.cards-frame .card {
+.homepage .popular-coffee-frame .cards-frame .card {
     min-height: 430px;
     min-width: 300px;
     cursor: pointer;
 }
 
-.homepage .popular-coffee-frame.cards-frame .card .card-cover {
+.homepage .popular-coffee-frame .cards-frame .card .card-cover {
     background: linear-gradient(to top,
             rgba(0, 0, 0, 0.4),
             rgba(0, 0, 0, 0) 200px),
@@ -239,10 +239,11 @@
 
 .homepage .ads-coffee-shop-frame .ads-video {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     background: #0c0e12;
     display: flex;
     box-shadow: 0px -8px 90px rgb(215 215 255);
-    transform: scale(1.5);
     overflow: hidden;
 }
 

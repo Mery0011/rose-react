@@ -85,7 +85,7 @@ export default function Products(props: ProductsProps) {
     };
 
 
-    const chooseDishHandler = (id: string) => {
+    const chooseCoffeeHandler = (id: string) => {
         history.push(`/products/${id}`);
     };
 
@@ -174,21 +174,21 @@ export default function Products(props: ProductsProps) {
                                         ? "primary"
                                         : "secondary"}
                                     onClick={() => searchCollectionHandler(ProductCollection.SHAKE_JUICE)}>
-                                    Drink
+                                    Shake & Juice
                                 </Button>
                                 <Button variant={"contained"} color={
                                     productSearch.productCollection === ProductCollection.TEA
                                         ? "primary"
                                         : "secondary"}
                                     onClick={() => searchCollectionHandler(ProductCollection.TEA)}>
-                                    Salad
+                                    Tea
                                 </Button>
                                 <Button variant={"contained"} color={
                                     productSearch.productCollection === ProductCollection.COFFEE
                                         ? "primary"
                                         : "secondary"}
                                     onClick={() => searchCollectionHandler(ProductCollection.COFFEE)}>
-                                    Dish
+                                    Coffee
                                 </Button>
                             </div>
                         </Stack>
@@ -200,7 +200,7 @@ export default function Products(props: ProductsProps) {
                                     const sizeVolume = product.productSize + " size";
                                     return (
                                         <Stack key={product._id} className={"product-card"}
-                                            onClick={() => chooseDishHandler(product._id)}>
+                                            onClick={() => chooseCoffeeHandler(product._id)}>
                                             <Stack
                                                 className={"product-img"}
                                                 sx={{ backgroundImage: `url(${imagePath})` }}
@@ -275,33 +275,13 @@ export default function Products(props: ProductsProps) {
                 </Stack>
             </Container>
 
-            <div className={"brands-logo"}>
-                <Container className={"family-brands"}>
-                    <Box className={"category-title"}>Our Family Brands</Box>
-                    <Stack className={"brand-list"}>
-                        <Box className={"review-box"}>
-                            <img src={"/img/gurme.webp"} />
-                        </Box>
-                        <Box className={"review-box"}>
-                            <img src={"/img/seafood.webp"} />
-                        </Box>
-                        <Box className={"review-box"}>
-                            <img src={"/img/doner.webp"} />
-                        </Box>
-                        <Box className={"review-box"}>
-                            <img src={"/img/sweets.webp"} />
-                        </Box>
-                    </Stack>
-                </Container>
-            </div>
-
             <div className={"address"}>
                 <Container>
                     <Stack className={"address-area"}>
                         <Box className={"title"}>Our address</Box>
                         <iframe
                             style={{ marginTop: "60px" }}
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96326.03685561026!2d28.92022666528895!3d41.02112846139867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab82bea99445f%3A0x6ed7f4baceb4476c!2sMaiden&#39;s%20Tower!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"
+                            src="https://maps.google.com/maps?q=Busan,%20South%20Korea&t=&z=12&ie=UTF8&iwloc=&output=embed"
                             width="1320"
                             height="500"
                             referrerPolicy="no-referrer-when-downgrade"
