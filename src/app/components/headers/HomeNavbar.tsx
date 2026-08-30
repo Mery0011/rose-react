@@ -144,13 +144,11 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                     </Stack>
                 </Stack>
                 <Stack className={"header-frame"}>
-                    <Box className={"logo-badge"}>
-                        <img src={"/img/rose-badge.png"} alt="Rose Coffee" />
-                    </Box>
+
+
+
                     <Stack className={"detail"}>
-                        <Box className={"head-main-txt"}>
-                            Rose is a place which your soul will enjoy
-                        </Box>
+
 
                         <Box className={"signup"}>
                             {!authMember ? (<Button variant={"contained"} className={"signup-button"}
@@ -159,9 +157,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                                 SIGN-UP</Button>) : null}
                         </Box>
                     </Stack>
-                    <Box className={"logo-frame"} >
-                        <div className={"logo-img"}></div>
-                    </Box>
                 </Stack>
             </Container>
         </div>

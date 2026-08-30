@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import Statistics from "./Statistics";
 import NewCoffee from "./NewCoffee";
 import Advertisement from "./Advertisement";
-import ActiveUsers from "./ActiveUsers";
+import ActiveUsers from "./LoyalGuests";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { setNewCoffee, setPopularCoffee, setTopUsers } from "./slice";
@@ -13,6 +13,7 @@ import "../../../css/home.css"
 import { Member } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
 import PopularCoffee from "./PopularCoffee";
+import LoyalGuests from "./LoyalGuests";
 
 
 //**REDUX SLICE & SELECTOR */
@@ -66,7 +67,7 @@ export default function HomePage() {
             <PopularCoffee />
             <NewCoffee />
             <Advertisement />
-            <ActiveUsers />
+            <LoyalGuests />
         </div>
     );
 }

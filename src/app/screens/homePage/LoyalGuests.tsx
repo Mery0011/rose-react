@@ -5,7 +5,7 @@ import CardOverflow from "@mui/joy/CardOverflow";
 import AspectRatio from "@mui/joy/AspectRatio";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveNewDishes, retrieveTopUsers } from "./selector";
+import { retrieveTopUsers } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { Member } from "../../../lib/types/member";
 
@@ -14,13 +14,13 @@ import { Member } from "../../../lib/types/member";
 const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({ topUsers })
 );
 
-export default function ActiveUsers() {
+export default function LoyalGuests() {
     const { topUsers } = useSelector(topUsersRetriever);
     return (
         <div className={"active-users-frame"}>
             <Container>
                 <Stack className={"main"}>
-                    <Box className={"category-title"}>Active Users</Box>
+                    <Box className={"category-title"}>Our Loyal Guests</Box>
                     <Stack className={"cards-frame"}>
                         <CssVarsProvider>
                             {topUsers.length !== 0 ? (
@@ -42,7 +42,7 @@ export default function ActiveUsers() {
                                     );
                                 })
                             ) : (
-                                <Box className="no-data">No Active Users!</Box>
+                                <Box className="no-data">Waiting our loyal guests!</Box>
                             )}
                         </CssVarsProvider>
                     </Stack>
