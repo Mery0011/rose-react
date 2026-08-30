@@ -22,7 +22,7 @@ import "../css/footer.css";
 function App() {
   const location = useLocation();
   const { setAuthMember } = useGlobals();
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteALL } = useBasket();
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket();
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -62,7 +62,7 @@ function App() {
         onAdd={onAdd}
         onRemove={onRemove}
         onDelete={onDelete}
-        onDeleteAll={onDeleteALL}
+        onDeleteAll={onDeleteAll}
         setSignupOpen={setSignupOpen}
         setLoginOpen={setLoginOpen}
         anchorEl={anchorEl}
@@ -76,7 +76,7 @@ function App() {
           onAdd={onAdd}
           onRemove={onRemove}
           onDelete={onDelete}
-          onDeleteAll={onDeleteALL}
+          onDeleteAll={onDeleteAll}
           setSignupOpen={setSignupOpen}
           setLoginOpen={setLoginOpen}
           anchorEl={anchorEl}

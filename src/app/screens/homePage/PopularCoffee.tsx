@@ -29,7 +29,7 @@ export default function PopularCoffee() {
         <div className="popular-coffee-frame">
             <Container>
                 <Stack className="popular-section">
-                    <Box className="category-title">Popular Dishes</Box>
+                    <Box className="category-title">Favourite Coffee</Box>
                     <Stack className="cards-frame">
                         {popularCoffee.length !== 0 ? (
                             popularCoffee.map((product: Product) => {

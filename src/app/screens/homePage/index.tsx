@@ -3,7 +3,6 @@ import Statistics from "./Statistics";
 import NewCoffee from "./NewCoffee";
 import Advertisement from "./Advertisement";
 import ActiveUsers from "./ActiveUsers";
-import Events from "./Events";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { setNewCoffee, setPopularCoffee, setTopUsers } from "./slice";
@@ -68,7 +67,6 @@ export default function HomePage() {
             <NewCoffee />
             <Advertisement />
             <ActiveUsers />
-            <Events />
         </div>
     );
 }

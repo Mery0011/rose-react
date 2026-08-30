@@ -144,9 +144,12 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                     </Stack>
                 </Stack>
                 <Stack className={"header-frame"}>
+                    <Box className={"logo-badge"}>
+                        <img src={"/img/rose-badge.png"} alt="Rose Coffee" />
+                    </Box>
                     <Stack className={"detail"}>
                         <Box className={"head-main-txt"}>
-                            Rose is a place which your soul will find a peace!
+                            Rose is a place which your soul will enjoy
                         </Box>
 
                         <Box className={"signup"}>
