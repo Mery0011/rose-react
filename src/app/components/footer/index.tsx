@@ -63,7 +63,7 @@ export default function Footer() {
                                     </Box>
                                     <Box className={"find-us"}>
                                         <span>E.</span>
-                                        <div>rose.uz@gmail.com</div>
+                                        <div>rosecoffee.art@gmail.com</div>
                                     </Box>
                                     <Box className={"find-us"}>
                                         <span>H.</span>

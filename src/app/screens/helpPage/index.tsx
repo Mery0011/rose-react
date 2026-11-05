@@ -12,9 +12,42 @@ import TabPanel from "@mui/lab/TabPanel";
 import "../../../css/help.css";
 import { faq } from "../../../lib/data/faq";
 import { terms } from "../../../lib/data/terms";
+import axios from "axios";
+import { serverApi } from "../../../lib/config";
+import { Link } from "react-router-dom";
 
 export default function HelpPage() {
   const [value, setValue] = React.useState("1");
+  const [sending, setSending] = React.useState(false);
+  const sendingRef = React.useRef(false);
+  const [feedback, setFeedback] = React.useState<{ error: boolean; text: string } | null>(null);
+
+  const handleSend = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sendingRef.current) return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const name = String(fields.get("memberNick") || "").trim();
+    const email = String(fields.get("memberEmail") || "").trim();
+    const message = String(fields.get("memberMsg") || "").trim();
+    if (!name || !email || !message) {
+      setFeedback({ error: true, text: "Please complete all fields." });
+      return;
+    }
+    sendingRef.current = true;
+    setSending(true);
+    setFeedback(null);
+    try {
+      await axios.post(serverApi + "/contact", { name, email, message });
+      form.reset();
+      setFeedback({ error: false, text: "Your message has been sent. Thank you!" });
+    } catch {
+      setFeedback({ error: true, text: "Your message could not be sent. Please try again." });
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
+  };
 
   /** HANDLERS **/
   const handleChange = (e: React.SyntheticEvent, newValue: string) => {
@@ -78,30 +111,41 @@ export default function HelpPage() {
                       <p>Fill out below form to send a message!</p>
                     </Box>
                     <form
-                      action={"#"}
-                      method={"POST"}
+                      onSubmit={handleSend}
+                      aria-busy={sending}
                       className={"admin-letter-frame"}
                     >
                       <div className={"admin-input-box"}>
-                        <label>Your name</label>
+                        <label htmlFor="contact-name">Your name</label>
                         <input
+                          id="contact-name"
                           type={"text"}
                           name={"memberNick"}
+                          required
+                          maxLength={100}
+                          autoComplete="name"
                           placeholder={"Type your name here"}
                         />
                       </div>
                       <div className={"admin-input-box"}>
-                        <label>Your email</label>
+                        <label htmlFor="contact-email">Your email</label>
                         <input
-                          type={"text"}
+                          id="contact-email"
+                          type={"email"}
                           name={"memberEmail"}
+                          required
+                          maxLength={254}
+                          autoComplete="email"
                           placeholder={"Type your email here"}
                         />
                       </div>
                       <div className={"admin-input-box"}>
-                        <label>Message</label>
+                        <label htmlFor="contact-message">Message</label>
                         <textarea
+                          id="contact-message"
                           name={"memberMsg"}
+                          required
+                          maxLength={5000}
                           placeholder={"Your message"}
                         ></textarea>
                       </div>
@@ -110,10 +154,18 @@ export default function HelpPage() {
                         justifyContent={"flex-end"}
                         sx={{ mt: "30px" }}
                       >
-                        <Button type={"submit"} variant="contained">
-                          Send
+                        <Button type={"submit"} variant="contained" disabled={sending}>
+                          {sending ? "Sending…" : "Send"}
                         </Button>
                       </Box>
+                      {feedback && <p role={feedback.error ? "alert" : "status"}>{feedback.text}</p>}
+                      {feedback && !feedback.error && (
+                        <Box sx={{ mt: 1 }}>
+                          <Button component={Link} to="/" variant="outlined">
+                            Back to Home
+                          </Button>
+                        </Box>
+                      )}
                     </form>
                   </Stack>
                 </Stack>
