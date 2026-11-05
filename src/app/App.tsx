@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Route, Switch, useLocation } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
@@ -26,6 +26,15 @@ function App() {
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const requestLogin = () => {
+      setAnchorEl(null);
+      setLoginOpen(true);
+    };
+    window.addEventListener("rose:session-expired", requestLogin);
+    return () => window.removeEventListener("rose:session-expired", requestLogin);
+  }, []);
 
 
   /**HANDLERS */
