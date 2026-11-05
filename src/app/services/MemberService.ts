@@ -29,7 +29,7 @@ class MemberService {
 
     public async getCoffeeShop(): Promise<Member> {
         try {
-            const url = this.path + "/member/coffeeShop";
+            const url = this.path + "/member/coffee-shop";
             const result = await axios.get(url);
             console.log("getCoffeeShop:", result);
 
