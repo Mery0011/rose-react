@@ -19,6 +19,7 @@ interface BasketProps {
   onRemove: (item: CartItem) => void;
   onDelete: (item: CartItem) => void;
   onDeleteAll: () => void;
+  mobile?: boolean;
 }
 export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
@@ -34,6 +35,8 @@ export default function Basket(props: BasketProps) {
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const buttonId = props.mobile ? "rose-mobile-cart-button" : "basic-button";
+  const menuId = props.mobile ? "rose-mobile-cart-menu" : "account-menu";
 
   /** HANDLERS **/
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -64,8 +67,8 @@ export default function Basket(props: BasketProps) {
     <Box className={"hover-line"}>
       <IconButton
         aria-label="cart"
-        id="basic-button"
-        aria-controls={open ? "basic-menu" : undefined}
+        id={buttonId}
+        aria-controls={open ? (props.mobile ? menuId : "basic-menu") : undefined}
         aria-haspopup="true"
         aria-expanded={open ? "true" : undefined}
         onClick={handleClick}
@@ -76,11 +79,12 @@ export default function Basket(props: BasketProps) {
       </IconButton>
       <Menu
         anchorEl={anchorEl}
-        id="account-menu"
+        id={menuId}
         open={open}
         onClose={handleClose}
         // onClick={handleClose}
         PaperProps={{
+          className: props.mobile ? "rose-mobile-cart" : undefined,
           elevation: 0,
           sx: {
             overflow: "visible",

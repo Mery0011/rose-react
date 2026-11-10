@@ -6,6 +6,8 @@ import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
+import MobileNavbar, { MOBILE_NAV_QUERY } from "./components/headers/MobileNavbar";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import Footer from "./components/footer";
 import HelpPage from "./screens/helpPage";
 import useBasket from "./hooks/useBasket";
@@ -21,6 +23,7 @@ import "../css/footer.css";
 
 function App() {
   const location = useLocation();
+  const mobileNavigation = useMediaQuery(MOBILE_NAV_QUERY);
   const { setAuthMember } = useGlobals();
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket();
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
@@ -66,7 +69,12 @@ function App() {
 
   return (
     <>
-      {location.pathname === "/" ? (<HomeNavbar
+      {mobileNavigation ? (
+        <MobileNavbar cartItems={cartItems} onAdd={onAdd} onRemove={onRemove}
+          onDelete={onDelete} onDeleteAll={onDeleteAll}
+          setSignupOpen={setSignupOpen} setLoginOpen={setLoginOpen}
+          handleLogoutRequest={handleLogoutRequest} />
+      ) : location.pathname === "/" ? (<HomeNavbar
         cartItems={cartItems}
         onAdd={onAdd}
         onRemove={onRemove}
