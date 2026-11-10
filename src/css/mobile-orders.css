@@ -1,0 +1,191 @@
+/* Mobile order layout only. Desktop rules remain in order.css. */
+@media (max-width: 899.95px) {
+  .order-page .order-container {
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    margin-top: 24px;
+    margin-bottom: 32px;
+  }
+
+  .order-page .order-left,
+  .order-page .order-right,
+  .order-page .order-main-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .order-page .order-right {
+    margin: 0;
+    gap: 16px;
+  }
+
+  .order-page .order-left .order-nav-frame {
+    height: auto;
+    min-height: 48px;
+  }
+
+  .order-page .order-nav-frame > .MuiBox-root {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .order-page .order-nav-frame .MuiTabs-root {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .order-page .order-nav-frame .MuiTab-root {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 4px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .order-page .order-main-content > .MuiTabPanel-root {
+    padding: 16px 0 0;
+  }
+
+  .order-page .order-main-content .order-main-box {
+    max-height: none;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .order-page .order-main-content .order-main-box .order-box-scroll {
+    min-height: 0;
+    max-height: none;
+    margin-top: 0;
+    overflow: visible;
+  }
+
+  .order-page .order-box-scroll .orders-name-price {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 4px 12px;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 12px 0;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e3dfda;
+  }
+
+  .order-page .order-box-scroll .orders-name-price .order-dish-img {
+    grid-row: span 2;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .order-page .order-box-scroll .orders-name-price .title-dish {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .order-page .order-box-scroll .orders-name-price .price-box {
+    grid-column: 2;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .order-page .order-box-scroll .orders-name-price .price-box p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .order-page .order-main-content .order-main-box .total-price-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    height: auto;
+    margin: 16px 0 0;
+    overflow: visible;
+  }
+
+  .order-page .order-main-content .order-main-box .total-price-box .box-total {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    max-width: none;
+    height: auto;
+    justify-content: stretch;
+  }
+
+  .order-page .total-price-box .box-total > img {
+    display: none;
+  }
+
+  .order-page .total-price-box .box-total p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .order-page .total-price-box .box-total p:nth-last-child(-n + 2) {
+    font-weight: 700;
+  }
+
+  .order-page .order-main-content .total-price-box .MuiButton-root {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    max-height: none;
+  }
+
+  .order-page .order-main-content .total-price-box .verify-button,
+  .order-page .total-price-box > .data-compl {
+    grid-column: 1 / -1;
+  }
+
+  .order-page .total-price-box > .data-compl {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .order-page .order-right .order-info-box {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .order-page .order-info-box .order-user-name,
+  .order-page .order-info-box .spec-address-txt {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .order-page .order-info-box .order-user-address {
+    width: 100%;
+  }
+
+  .order-page .order-info-box .card-input,
+  .order-page .order-info-box .card-half-input {
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .order-page .order-main-content img[src="/icons/noimage-list.svg"] {
+    max-width: 100%;
+    height: auto !important;
+  }
+}

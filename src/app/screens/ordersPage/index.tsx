@@ -15,6 +15,7 @@ import { OrderStatus } from "../../../lib/enums/order.enum";
 
 import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/order.css";
+import "../../../css/mobile-orders.css";
 import { useHistory } from "react-router";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
