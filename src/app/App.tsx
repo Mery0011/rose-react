@@ -12,6 +12,7 @@ import Footer from "./components/footer";
 import HelpPage from "./screens/helpPage";
 import useBasket from "./hooks/useBasket";
 import AuthenticationModal from "./components/auth";
+import MobileAuthenticationModal from "./components/auth/MobileAuthenticationModal";
 import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
 import { Messages } from "../lib/config";
 import { T } from "../lib/types/common";
@@ -121,12 +122,17 @@ function App() {
       </Switch>
       <Footer />
 
-      <AuthenticationModal
+      {mobileNavigation ? <MobileAuthenticationModal
         signupOpen={signupOpen}
         loginOpen={loginOpen}
         handleLoginClose={handleLoginClose}
         handleSignupClose={handleSignupClose}
-      />
+      /> : <AuthenticationModal
+        signupOpen={signupOpen}
+        loginOpen={loginOpen}
+        handleLoginClose={handleLoginClose}
+        handleSignupClose={handleSignupClose}
+      />}
     </>
   );
 }
