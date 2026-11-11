@@ -1,0 +1,95 @@
+/* Footer overrides apply only on mobile. Desktop rules stay in footer.css. */
+@media (max-width: 899.95px) {
+  footer.rose-footer {
+    height: auto;
+    padding: 32px 0;
+    box-sizing: border-box;
+  }
+
+  .rose-footer .rose-footer__content {
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 0;
+    min-width: 0;
+  }
+
+  .rose-footer .rose-footer__brand {
+    /* Override the existing desktop inline width without changing it. */
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .rose-footer .foot-desc-txt {
+    margin-top: 16px;
+    line-height: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .rose-footer .rose-footer__sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .rose-footer .rose-footer__contact {
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .rose-footer .foot-category-title {
+    width: auto;
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .rose-footer .foot-category-link {
+    height: auto;
+    gap: 8px;
+    margin-top: 12px;
+    justify-content: flex-start;
+  }
+
+  .rose-footer .foot-category-link a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .rose-footer .find-us {
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .rose-footer .find-us span {
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .rose-footer .find-us div {
+    min-width: 0;
+    margin-left: 0;
+    line-height: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .rose-footer .rose-footer__divider {
+    margin-top: 32px;
+  }
+
+  .rose-footer .copyright-txt {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899.95px) {
+  .rose-footer .rose-footer__sections {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

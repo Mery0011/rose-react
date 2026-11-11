@@ -2,8 +2,9 @@ import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import "../../../css/mobile-footer.css";
 
-const Footers = styled.div`
+const Footers = styled.footer`
   width: 100%;
   height: 590px;
   display: flex;
@@ -15,10 +16,10 @@ export default function Footer() {
     const authMember = null;
 
     return (
-        <Footers>
+        <Footers className="rose-footer">
             <Container>
-                <Stack flexDirection={"row"} sx={{ mt: "94px" }}>
-                    <Stack flexDirection={"column"} style={{ width: "340px" }}>
+                <Stack className="rose-footer__content" flexDirection={"row"} sx={{ mt: "94px" }}>
+                    <Stack className="rose-footer__brand" flexDirection={"column"} style={{ width: "340px" }}>
                         <Box>
                             <img width={"100px"} src={"/icons/rose-logo.svg"} />
                         </Box>
@@ -32,7 +33,7 @@ export default function Footer() {
                             <img src={"/icons/youtube.svg"} />
                         </Box>
                     </Stack>
-                    <Stack sx={{ ml: "288px" }} flexDirection={"row"}>
+                    <Stack className="rose-footer__sections" sx={{ ml: "288px" }} flexDirection={"row"}>
                         <Stack>
                             <Box>
                                 <Box className={"foot-category-title"}>Sections</Box>
@@ -44,7 +45,7 @@ export default function Footer() {
                                 </Box>
                             </Box>
                         </Stack>
-                        <Stack sx={{ ml: "100px" }}>
+                        <Stack className="rose-footer__contact" sx={{ ml: "100px" }}>
                             <Box>
                                 <Box className={"foot-category-title"}>Find us</Box>
                                 <Box
@@ -75,6 +76,7 @@ export default function Footer() {
                     </Stack>
                 </Stack>
                 <Stack
+                    className="rose-footer__divider"
                     style={{ border: "1px solid #C5C8C9", width: "100%", opacity: "0.2" }}
                     sx={{ mt: "80px" }}
                 ></Stack>
