@@ -4,6 +4,7 @@ import { Route, Switch, useRouteMatch } from "react-router-dom";
 import ChosenProduct from "./ChosenProduct";
 import Products from "./Products";
 import "../../../css/products.css"
+import "../../../css/mobile-product-detail.css";
 import { CartItem } from "../../../lib/types/search";
 
 interface ProductsPageProps {
