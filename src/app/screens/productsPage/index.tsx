@@ -5,6 +5,7 @@ import ChosenProduct from "./ChosenProduct";
 import Products from "./Products";
 import "../../../css/products.css"
 import "../../../css/mobile-product-detail.css";
+import "../../../css/mobile-products.css";
 import { CartItem } from "../../../lib/types/search";
 
 interface ProductsPageProps {
